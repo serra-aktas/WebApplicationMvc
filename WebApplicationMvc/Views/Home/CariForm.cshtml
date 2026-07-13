@@ -1,6 +1,7 @@
 ﻿@model CariFormViewModel
-
-<form method="post">
+@*//viewi model ile çalışır hale getirmek için viewde @model deriz bu sayede bağlamış oluruz.
+        //inputları model ile eşleştirmek için html içine asp-for kullanılır.*@
+<form  asp-action="CariForm" asp-controller="Home" method="post">
     <div class="mb-3">
         <label for="firmaAdi" class="form-label">Firma Adı</label>
         <input type="text" class="form-control" asp-for="FirmaAdi" id="firmaAdi">
@@ -23,9 +24,9 @@
     </div>
 
     <div class="mb-3">
-        <label for="firmaİl" asp-for="FirmaTel">Firma İl</label>
+        <label for="firmaİl" asp-for="FirmaIl">Firma İl</label>
 
-        <select class="form-control" id="firmaİl" placeholder=<i>"50 karakter"</i> >
+        <select class="form-control" id="firmaİl" asp-for="FirmaIl">Firma İl placeholder=<i>"50 karakter"</i> >
             <option selected> </option>
             
             <option value="samsun">Samsun</option>
@@ -40,6 +41,9 @@
         <textarea type="text" class="form-control" asp-for=" FirmaAdres" rows="3" id="firmaAdres" maxlength=50 placeholder="50 karakter"></textarea>
         
     </div>
+
+
+
 
     <button type="submit" class="btn btn-outline-success">Kaydet</button>
 </form>

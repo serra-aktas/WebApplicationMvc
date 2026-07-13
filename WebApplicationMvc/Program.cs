@@ -27,7 +27,8 @@ namespace WebApplicationMvc
             //erişmek istediği yerdeki action değil de dosya gibiyse kodlara erişmesine gerek yok direkt dosyaya erişmesi sağlanır
             app.MapStaticAssets();
             // varsayılan tasarım burada duruyor
-            //
+            // get ve post farkı nedir?
+            // get body sahibi değildir ama postta body vardır
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")

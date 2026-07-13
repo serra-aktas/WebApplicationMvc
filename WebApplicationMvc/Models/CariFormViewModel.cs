@@ -10,11 +10,9 @@ namespace WebApplicationMvc.Models
         public string FirmaVD { get; set; }
         public string? FirmaTel { get; set; }
         public string? FirmaIl { get; set; }
-
         public string? FirmaAdres { get; set; }
 
-        //viewi model ile çalışır hale getirmek için viewde @model deriz bu sayede bağlamış oluruz.
-        //inputları model ile eşleştirmek için html içine asp-for kullanılır.
+        
 
 
     }

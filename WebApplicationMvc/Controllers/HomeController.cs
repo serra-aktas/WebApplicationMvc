@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using WebApplicationMvc.Models;
+using System.IO;
+using System.Text;
+
 
 namespace WebApplicationMvc.Controllers
 {
@@ -12,8 +15,18 @@ namespace WebApplicationMvc.Controllers
             return View();
         }
 
-        public IActionResult CariForm()
+        [HttpGet]
+        public IActionResult CariForm(int? id)
         {
+            if(id.HasValue)
+            {
+                //dosyayı oku
+                //ara
+                //kayıt dosyasından cariyi bulup viewden döndürme
+            }
+
+            //bulamazsa boş bir view döner
+            
             //if (!ModelState.IsValid) // modelstate doğru değilse ana sayfaya yönlendiriyorsun, ama daha ilk yüklemede bura tabiki false dönecek çünkü daha veri girişi bile yapmadı
 
             //{
@@ -23,14 +36,33 @@ namespace WebApplicationMvc.Controllers
             //bura ise ilk get isteğini alıp sayfayı yollayacak bu sayede yüklenan sayfada formu post edip diğer actiona yönlendirebilecek
             return View();
         }
-
-        [HttpPost]
+        // get ve post farkı nedir?
+        // get body sahibi değildir ama postta body vardır
+        // veri alıyorsak bu post ile gelmeli
+        //httpde istekler birbirinden bağımsızdır
+        [HttpPost]//atribute
         public IActionResult CariForm(CariFormViewModel model)
+                                      
         {
             if (!ModelState.IsValid) // htttppost ile buraya gelecek post demek formu submit edip verilerin gelmesi, haliyle burada kontrol edebilirsin bilginin dorğuluğunu
 
-            {
+            {    //class içine eklemek istemediğimiz şeyleri bu şekilde de çekebiliriz.
+                //var firmaAdi = HttpContext.Request.Form["FirmaAdi"];
                 return Redirect(url: "/");
+
+            }
+            string veri = $"{model.FirmaAdi} | {model.FirmaVKN} | {model.FirmaVD} | {model.FirmaTel} | {model.FirmaIl} | {model.FirmaAdres}\n ";
+            //acaba ne yollandı diye de form içinde foreach dönebiliriz ama zaten alınacak veriler de parametre olarak kısıtlanmış
+            string dosyaYolu = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cariler.txt");
+            System.IO.File.AppendAllLines(dosyaYolu, new[] { veri }, System.Text.Encoding.UTF8);
+
+            if (System.IO.File.Exists(dosyaYolu))
+            {
+                ViewBag.Mesaj = "Dosya bulundu ve kayıt işlendi.";
+            }
+            else
+            {
+                ViewBag.Hata = "Dosya oluşturulamadı!";
             }
             return View();
         }
