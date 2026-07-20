@@ -1,0 +1,55 @@
+﻿@model StokFormViewModel
+@*//viewi model ile çalışır hale getirmek için viewde @model deriz bu sayede bağlamış oluruz.
+        //inputları model ile eşleştirmek için html içine asp-for kullanılır.*@
+<form asp-action="StokForm" asp-controller="Stok" method="post">
+    <div class="mb-3">
+        <label for="StokAdi" class="form-label">Stok Adı</label>
+        <input type="text" class="form-control" asp-for="StokAdi" id="StokAdi">
+        <span asp-validation-for="StokAdi" class="text-danger"> </span>
+
+    </div>
+    <div class="mb-3">
+        <label for="Barkod" class="form-label">Barkod</label>
+        <input type="text" class="form-control" asp-for="Barkod" id="Barkod">
+        <span asp-validation-for="Barkod" class="text-danger"> </span>
+    </div>
+    <div class="mb-3">
+        <label for="BirimAdi" class="form-label">Birim Adı</label>
+        <input type="text" class="form-control" asp-for="BirimAdi" id="BirimAdi">
+        <span asp-validation-for="BirimAdi" class="text-danger"> </span>
+    </div>
+    <div class="mb-3">
+        <label for="Adet" class="form-label">Adet</label>
+        <input type="text" class="form-control" asp-for="Adet" id="Adet">
+        <span asp-validation-for="Adet" class="text-danger"> </span>
+    </div>
+    <div class="mb-3">
+        <label for="AlisFiyati" class="form-label">Alış Fiyatı</label>
+        <input type="text" class="form-control" asp-for="AlisFiyati" id="AlisFiyati">
+        <span asp-validation-for="AlisFiyati" class="text-danger"> </span>
+    </div>
+    <div class="mb-3">
+        <label for="SatisFiyati" class="form-label">Satış Fiyatı</label>
+        <input type="text" class="form-control" asp-for="SatisFiyati" id="SatisFiyati">
+        <span asp-validation-for="SatisFiyati" class="text-danger"> </span>
+    </div>
+
+    <div class="mb-3">
+        <label for="KDVOran" class="form-label">KDV Oran</label>
+        <input type="text" class="form-control" asp-for="KDVOran" id="KDVOran">
+        <span asp-validation-for="KDVOran" class="text-danger"> </span>
+    </div>
+
+
+
+    <button type="submit" class="btn btn-outline-success">Kaydet</button>
+</form>
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+
+
+    }
+
+}
