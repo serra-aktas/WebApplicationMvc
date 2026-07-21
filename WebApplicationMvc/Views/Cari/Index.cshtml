@@ -1,0 +1,24 @@
+﻿@* @using WebApplicationMvc.Data
+@model List<Cari> *@
+
+
+<div class="card mb-3" style="width: 18rem;">
+    <div class="card-body">
+        <h2 class="card-title">Yeni Cari Form Ekleyin!<br></h2>
+        <a asp-controller="Cari" asp-action="CariForm" class="btn btn-primary">Cari Form Ekle</a>
+    </div>
+</div>
+
+<div class="card mb-3" style="width: 18rem;">
+    <div class="card-body">
+        <h2 class="card-title">Carileri Listeleyin!<br></h2>
+        <a  class="btn btn-primary">Cari Listele</a>
+    </div>
+</div>
+
+<div class="card mb-3" style="width: 18rem;">
+    <div class="card-body">
+        <h2 class="card-title">Cari Kaydı Güncelleyin!<br></></h2>
+        <a asp-controller="Cari" asp-action="CariFormGuncelle" class="btn btn-primary">Cari Güncelle</a>
+    </div>
+</div>

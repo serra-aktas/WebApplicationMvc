@@ -47,5 +47,56 @@ namespace WebApplicationMvc.Controllers
 
 
         }
+
+        public IActionResult StokFormGuncelle(int id)
+        {
+            var stok = dbContext.Stoklar.Where(stok => stok.StokId == id).FirstOrDefault();
+
+            if (stok != null)
+            {
+                var t = new StokFormViewModel
+                {
+                    StokAdi = stok.Adi,
+                    Barkod = stok.Barkod,
+                    BirimAdi = stok.BirimAdi,
+                    Adet = stok.Adet,
+                    AlisFiyati = stok.AlisFiyati,
+                    SatisFiyati = stok.SatisFiyati,
+                    KDVOran = stok.KDVOrani,
+
+                };
+                return View(t);
+
+            }
+
+            return Redirect(url: "/");
+        }
+
+
+
+        [HttpPost]
+        public IActionResult StokFormGuncelle(int id, StokFormViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var stok = dbContext.Stoklar.Where(stok => stok.StokId == id).FirstOrDefault();
+            if (stok == null)
+                return RedirectToAction("Index");
+
+            stok.Adi= model.StokAdi;
+            stok.Barkod = model.Barkod;
+            stok.BirimAdi = model.BirimAdi;
+            stok.Adet = model.Adet;
+            stok.AlisFiyati = model.AlisFiyati;
+            stok.SatisFiyati = model.SatisFiyati;
+            stok.KDVOrani = model.KDVOran; 
+
+            dbContext.SaveChanges();
+            return RedirectToAction("StokFormGuncelle", routeValues: new { id = stok.StokId});
+
+        }
     }
 }

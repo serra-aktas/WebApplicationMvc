@@ -11,6 +11,11 @@ namespace WebApplicationMvc.Controllers
         {
             dbContext = db;
         }
+        [HttpGet]
+        public IActionResult Index()
+        {
+            return View();
+        }
 
         public IActionResult CariForm()
         {
@@ -83,6 +88,13 @@ namespace WebApplicationMvc.Controllers
             dbContext.SaveChanges();
             return RedirectToAction("CariFormGuncelle", routeValues: new { id = cari.Id });
 
+        }
+
+        [HttpGet]
+        public IActionResult CariListesi()
+        {
+            var cariler = dbContext.Cariler.ToList();
+            return View(cariler);
         }
     }
 }
