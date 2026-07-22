@@ -1,0 +1,44 @@
+﻿@using WebApplicationMvc.Data
+@model List<Cari>
+
+@{
+    ViewData["Title"] = "Cari Listesi";
+}
+
+<h2>Cari Listesi</h2>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Firma Adı</th>
+            <th>VKN</th>
+            <th>Vergi Dairesi</th>
+            <th>Telefon</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Adi</td>
+                    <td>@item.VKN</td>
+                    <td>@item.VD</td>
+                    <td>@item.Telefon</td>
+                    <td>
+                        <a asp-controller="Cari" asp-action="CariFormGuncelle" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Güncelle</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">Kayıtlı cari bulunamadı.</td>
+            </tr>
+        }
+    </tbody>
+</table>

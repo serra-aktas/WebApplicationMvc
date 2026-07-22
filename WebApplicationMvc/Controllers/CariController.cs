@@ -11,6 +11,7 @@ namespace WebApplicationMvc.Controllers
         {
             dbContext = db;
         }
+
         [HttpGet]
         public IActionResult Index()
         {
@@ -46,6 +47,12 @@ namespace WebApplicationMvc.Controllers
 
         }
 
+        [HttpGet]
+        public IActionResult CariGuncelleListesi()
+        {
+            var cariler = dbContext.Cariler.ToList();
+            return View(cariler);
+        }
         public IActionResult CariFormGuncelle(int id)
         {
             var cari = dbContext.Cariler.Where(cari => cari.Id == id).FirstOrDefault();

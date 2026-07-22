@@ -13,6 +13,12 @@ namespace WebApplicationMvc.Controllers
         }
 
         [HttpGet]
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        [HttpGet]
         public IActionResult StokForm()
         {
             return View();
@@ -48,6 +54,12 @@ namespace WebApplicationMvc.Controllers
 
         }
 
+        [HttpGet]
+        public IActionResult StokGuncelleListesi()
+        {
+            var stoklar = dbContext.Stoklar.ToList();
+            return View(stoklar);
+        }
         public IActionResult StokFormGuncelle(int id)
         {
             var stok = dbContext.Stoklar.Where(stok => stok.StokId == id).FirstOrDefault();
@@ -72,8 +84,6 @@ namespace WebApplicationMvc.Controllers
             return Redirect(url: "/");
         }
 
-
-
         [HttpPost]
         public IActionResult StokFormGuncelle(int id, StokFormViewModel model)
         {
@@ -97,6 +107,13 @@ namespace WebApplicationMvc.Controllers
             dbContext.SaveChanges();
             return RedirectToAction("StokFormGuncelle", routeValues: new { id = stok.StokId});
 
+        }
+
+        [HttpGet]
+        public IActionResult StokListesi()
+        {
+            var stoklar = dbContext.Stoklar.ToList();
+            return View(stoklar);
         }
     }
 }

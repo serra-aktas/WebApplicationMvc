@@ -1,7 +1,7 @@
 ﻿@model CariFormViewModel
 @*//viewi model ile çalışır hale getirmek için viewde @model deriz bu sayede bağlamış oluruz.
         //inputları model ile eşleştirmek için html içine asp-for kullanılır.*@
-<form asp-action="CariFormGuncelle" asp-controller="Cari" method="post">
+<form asp-action="CariFormGuncelle" asp-controller="Cari" asp-route-id="@Context.Request.RouteValues["id"]" method="post">
     <div class="mb-3">
         <label for="firmaAdi" class="form-label">Firma Adı</label>
         <input type="text" class="form-control" asp-for="FirmaAdi" id="firmaAdi">

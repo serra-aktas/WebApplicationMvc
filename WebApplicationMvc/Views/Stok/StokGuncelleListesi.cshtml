@@ -1,0 +1,46 @@
+﻿@using WebApplicationMvc.Data
+@model List<Stok>
+
+@{
+    ViewData["Title"] = "Stok Listesi";
+}
+
+<h2>Stok Listesi</h2>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Stok Adı</th>
+            <th>Barkod</th>
+            <th>Birim</th>
+            <th>Adet</th>
+            <th>Fiyat</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.StokId</td>
+                    <td>@item.Adi</td>
+                    <td>@item.Barkod</td>
+                    <td>@item.BirimAdi</td>
+                    <td>@item.Adet</td>
+                    <td>@item.SatisFiyati TL</td>
+                    <td>
+                        <a asp-controller="Stok" asp-action="StokFormGuncelle" asp-route-id="@item.StokId" class="btn btn-warning btn-sm">Güncelle</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">Kayıtlı stok bulunamadı.</td>
+            </tr>
+        }
+    </tbody>
+</table>

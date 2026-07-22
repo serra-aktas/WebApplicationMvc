@@ -1,7 +1,7 @@
 ﻿@model StokFormViewModel
 @*//viewi model ile çalışır hale getirmek için viewde @model deriz bu sayede bağlamış oluruz.
         //inputları model ile eşleştirmek için html içine asp-for kullanılır.*@
-<form asp-action="StokForm" asp-controller="Stok" method="post">
+<form asp-action="StokForm" asp-controller="Stok" asp-route-id="@Context.Request.RouteValues["id"]" method="post">
     <div class="mb-3">
         <label for="StokAdi" class="form-label">Stok Adı</label>
         <input type="text" class="form-control" asp-for="StokAdi" id="StokAdi">
